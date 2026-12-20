@@ -4,6 +4,12 @@
   padding: 0;
 }
 
+body,
+canvas {
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
 body {
   overflow: hidden;
   background: #040407;

@@ -34,7 +34,8 @@ document.body.appendChild(renderer.domElement);
 
 const arButton = ARButton.createButton(renderer, {
   requiredFeatures: ['local'],
-  optionalFeatures: ['hit-test'],
+  optionalFeatures: ['dom-overlay'],
+  domOverlay: { root: document.getElementById('hud') },
 });
 document.body.appendChild(arButton);
 
@@ -465,14 +466,19 @@ worldGroup.add(embers);
 // --- WEB AUDIO API: Subtle Chime & Pulse ---
 let audioCtx = null;
 
+function unlockAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+window.addEventListener('pointerdown', unlockAudio, { once: true });
+
 function playArtifactSound(moodIndex) {
   try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
+    unlockAudio();
 
     const now = audioCtx.currentTime;
     const chords = [
@@ -576,10 +582,12 @@ window.addEventListener('pointerdown', (event) => {
 renderer.xr.addEventListener('sessionstart', () => {
   scene.background = null;
   portalGroup.position.set(0, 1.3, -2.2);
+  controls.enabled = false;
 });
 renderer.xr.addEventListener('sessionend', () => {
   scene.background = new THREE.Color('#040407');
   portalGroup.position.set(0, 1.2, 0);
+  controls.enabled = true;
 });
 
 // UI Controls
