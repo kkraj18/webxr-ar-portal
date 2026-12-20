@@ -28,50 +28,80 @@ canvas {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px;
+  padding: 18px;
+  z-index: 10;
 }
 
 .header {
-  max-width: 340px;
+  max-width: 300px;
 }
 
 .badge {
   display: inline-block;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #ffb066;
   background: rgba(255, 123, 28, 0.14);
   border: 1px solid rgba(255, 123, 28, 0.35);
-  padding: 4px 8px;
+  padding: 3px 8px;
   border-radius: 999px;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .header h1 {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .header p {
-  font-size: 12px;
+  font-size: 11px;
   color: rgba(244, 244, 246, 0.65);
-  margin-top: 4px;
+  margin-top: 3px;
+}
+
+.controls-wrap {
+  pointer-events: auto;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.toggle-btn {
+  display: none;
+  cursor: pointer;
+  background: rgba(12, 12, 18, 0.82);
+  backdrop-filter: blur(10px);
+  color: #ffe3a3;
+  border: 1px solid rgba(255, 140, 50, 0.5);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#reset-view {
+  display: inline-block;
 }
 
 .panel {
-  pointer-events: auto;
-  align-self: flex-end;
-  width: 260px;
-  background: rgba(12, 12, 18, 0.72);
+  width: 248px;
+  background: rgba(12, 12, 18, 0.78);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  padding: 16px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .presets {
@@ -83,7 +113,7 @@ canvas {
 .preset {
   cursor: pointer;
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   padding: 6px 4px;
@@ -102,7 +132,7 @@ canvas {
 label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   color: rgba(244, 244, 246, 0.85);
 }
@@ -125,8 +155,8 @@ input[type='range'] {
 }
 
 input[type='color'] {
-  width: 44px;
-  height: 26px;
+  width: 40px;
+  height: 24px;
   border: none;
   border-radius: 6px;
   background: transparent;
@@ -135,7 +165,7 @@ input[type='color'] {
 
 .portal-hint {
   position: fixed;
-  bottom: 84px;
+  bottom: 78px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 20;
@@ -143,9 +173,9 @@ input[type='color'] {
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 209, 102, 0.6);
   color: #ffe3a3;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 9px 18px;
+  padding: 8px 16px;
   border-radius: 999px;
   pointer-events: none;
   opacity: 0;
@@ -158,12 +188,53 @@ input[type='color'] {
   opacity: 1;
 }
 
-@media (max-width: 600px) {
+/* In AR mode, hide bulky UI but keep Reset View accessible */
+body.in-ar .header,
+body.in-ar #toggle-panel,
+body.in-ar #control-panel {
+  display: none !important;
+}
+
+body.in-ar .controls-wrap {
+  display: flex !important;
+}
+
+/* Mobile compact layout */
+@media (max-width: 768px) {
   #hud {
     padding: 12px;
   }
+
+  .header {
+    max-width: 220px;
+  }
+
+  .header h1 {
+    font-size: 16px;
+  }
+
+  .header p {
+    font-size: 10px;
+  }
+
+  #toggle-panel {
+    display: inline-block;
+  }
+
   .panel {
-    width: 100%;
-    align-self: stretch;
+    display: none;
+    width: min(240px, 78vw);
+    padding: 12px;
+    margin-bottom: 52px;
+  }
+
+  .panel.open {
+    display: flex;
+  }
+
+  .portal-hint {
+    bottom: 72px;
+    font-size: 11px;
+    padding: 7px 14px;
   }
 }

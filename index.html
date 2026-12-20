@@ -11,30 +11,37 @@
       <div class="header">
         <span class="badge">WEBXR AR PORTAL</span>
         <h1>Eldritch AR Portal</h1>
-        <p>Drag to orbit · Scroll forward to step inside · Tap START AR on mobile</p>
+        <p>Drag to orbit · Pinch/Scroll to zoom · Tap START AR on Android</p>
       </div>
 
-      <div class="panel">
-        <div class="presets">
-          <button class="preset active" data-preset="eldritch">Eldritch</button>
-          <button class="preset" data-preset="cyber">Cyan Shield</button>
-          <button class="preset" data-preset="crimson">Crimson</button>
+      <div class="controls-wrap">
+        <div class="action-buttons">
+          <button id="reset-view" class="toggle-btn" type="button">Reset View</button>
+          <button id="toggle-panel" class="toggle-btn" type="button">Controls</button>
         </div>
 
-        <label>
-          <span>Turbulence <strong id="val-turbulence">1.0</strong></span>
-          <input id="turbulence" type="range" min="0" max="2.5" step="0.05" value="1.0" />
-        </label>
+        <div id="control-panel" class="panel">
+          <div class="presets">
+            <button class="preset active" data-preset="eldritch">Eldritch</button>
+            <button class="preset" data-preset="cyber">Cyan Shield</button>
+            <button class="preset" data-preset="crimson">Crimson</button>
+          </div>
 
-        <label>
-          <span>Speed <strong id="val-speed">1.0</strong></span>
-          <input id="speed" type="range" min="0.1" max="3.0" step="0.05" value="1.0" />
-        </label>
+          <label>
+            <span>Turbulence <strong id="val-turbulence">1.0</strong></span>
+            <input id="turbulence" type="range" min="0" max="2.5" step="0.05" value="1.0" />
+          </label>
 
-        <label class="color-row">
-          <span>Color Tint</span>
-          <input id="tint" type="color" value="#ff7b1c" />
-        </label>
+          <label>
+            <span>Speed <strong id="val-speed">1.0</strong></span>
+            <input id="speed" type="range" min="0.1" max="3.0" step="0.05" value="1.0" />
+          </label>
+
+          <label class="color-row">
+            <span>Color Tint</span>
+            <input id="tint" type="color" value="#ff7b1c" />
+          </label>
+        </div>
       </div>
     </div>
 

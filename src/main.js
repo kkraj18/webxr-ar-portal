@@ -42,6 +42,14 @@ document.body.appendChild(arButton);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
+controls.enableZoom = true;
+controls.zoomSpeed = 1.2;
+controls.minDistance = 0.2;
+controls.maxDistance = 12;
+controls.touches = {
+  ONE: THREE.TOUCH.ROTATE,
+  TWO: THREE.TOUCH.DOLLY_ROTATE,
+};
 controls.target.set(0, 1.2, 0);
 controls.update();
 
@@ -583,11 +591,13 @@ renderer.xr.addEventListener('sessionstart', () => {
   scene.background = null;
   portalGroup.position.set(0, 1.3, -2.2);
   controls.enabled = false;
+  document.body.classList.add('in-ar');
 });
 renderer.xr.addEventListener('sessionend', () => {
   scene.background = new THREE.Color('#040407');
   portalGroup.position.set(0, 1.2, 0);
   controls.enabled = true;
+  document.body.classList.remove('in-ar');
 });
 
 // UI Controls
@@ -637,6 +647,43 @@ document.querySelectorAll('.preset').forEach((btn) => {
   });
 });
 
+// Mobile Controls Toggle
+const toggleBtn = document.getElementById('toggle-panel');
+const controlPanel = document.getElementById('control-panel');
+if (toggleBtn && controlPanel) {
+  toggleBtn.addEventListener('click', () => {
+    controlPanel.classList.toggle('open');
+    toggleBtn.textContent = controlPanel.classList.contains('open') ? 'Close' : 'Controls';
+  });
+}
+
+// Reset View / Re-center AR Portal
+const resetBtn = document.getElementById('reset-view');
+const camWorldPos = new THREE.Vector3();
+const forwardVec = new THREE.Vector3();
+
+function resetView() {
+  if (renderer.xr.isPresenting) {
+    camera.getWorldPosition(camWorldPos);
+    camera.getWorldDirection(forwardVec);
+    forwardVec.y = 0;
+    if (forwardVec.lengthSq() < 0.0001) forwardVec.set(0, 0, -1);
+    forwardVec.normalize();
+
+    portalGroup.position.copy(camWorldPos).addScaledVector(forwardVec, 2.2);
+    portalGroup.position.y = camWorldPos.y - 0.1;
+    portalGroup.lookAt(camWorldPos.x, portalGroup.position.y, camWorldPos.z);
+  } else {
+    camera.position.set(0, 1.4, 3.2);
+    controls.target.set(0, 1.2, 0);
+    controls.update();
+  }
+}
+
+if (resetBtn) {
+  resetBtn.addEventListener('click', resetView);
+}
+
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
@@ -645,7 +692,6 @@ window.addEventListener('resize', () => {
 
 const clock = new THREE.Clock();
 let simTime = 0;
-const camWorldPos = new THREE.Vector3();
 
 renderer.setAnimationLoop(() => {
   const delta = Math.min(clock.getDelta(), 0.05);
