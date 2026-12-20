@@ -41,14 +41,14 @@ document.body.appendChild(arButton);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.dampingFactor = 0.05;
+controls.dampingFactor = 0.08;
 controls.enableZoom = true;
-controls.zoomSpeed = 1.2;
+controls.zoomSpeed = 2.0;
 controls.minDistance = 0.2;
 controls.maxDistance = 12;
 controls.touches = {
   ONE: THREE.TOUCH.ROTATE,
-  TWO: THREE.TOUCH.DOLLY_ROTATE,
+  TWO: THREE.TOUCH.DOLLY_PAN,
 };
 controls.target.set(0, 1.2, 0);
 controls.update();
@@ -577,7 +577,7 @@ window.addEventListener('pointermove', (event) => {
 });
 
 window.addEventListener('pointerdown', (event) => {
-  if (event.target !== renderer.domElement) return;
+  if (!event.isPrimary || event.target !== renderer.domElement) return;
   updatePointer(event);
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObject(hitSphere);
